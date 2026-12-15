@@ -1,0 +1,15 @@
+[package]
+name = "mc-survival-models"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[workspace]
+
+[dependencies]
+mc-models = { path = "../../../.meridian/crates/mc-models" }
+mc-mesh = { path = "../../../.meridian/crates/mc-mesh", default-features = false, features = ["export"] }
+glam = "0.33"
+
+[dev-dependencies]
+zstd = "0.13"

@@ -1,0 +1,320 @@
+// Survival: what the lobby and the game read of the mode. The script
+// (modes/survival) reads the option values by their keys, finds the map's anchors
+// by the tags below, and names these recipes, beams and cues.
+(
+    id: "survival",
+    version: 1,
+    name: (key: "survival.name"),
+    blurb: Some((key: "survival.blurb")),
+    // A held point under fire from three sides (the main menu draws it).
+    icon: Glyph("held_point"),
+    runtime: Wasm(fuel_per_tick: 8000000),
+    options: (
+        options: [
+            (
+                key: "rounds",
+                label: (key: "survival.option.rounds"),
+                help: Some((key: "survival.option.rounds.help")),
+                kind: Choice(choices: [
+                    (value: 5, label: (key: "survival.option.rounds.n", args: [Int(5)])),
+                    (value: 10, label: (key: "survival.option.rounds.n", args: [Int(10)])),
+                    (value: 15, label: (key: "survival.option.rounds.n", args: [Int(15)])),
+                    (value: 20, label: (key: "survival.option.rounds.n", args: [Int(20)])),
+                    (value: 30, label: (key: "survival.option.rounds.n", args: [Int(30)])),
+                    (value: 50, label: (key: "survival.option.rounds.n", args: [Int(50)])),
+                    // Zero is endless: the rounds come until the players fall.
+                    (value: 0, label: (key: "survival.option.rounds.endless")),
+                ]),
+                default: 15,
+            ),
+            (
+                key: "intensity",
+                label: (key: "survival.option.intensity"),
+                help: Some((key: "survival.option.intensity.help")),
+                // Round size, in thousandths of standard.
+                kind: Choice(choices: [
+                    (value: 600, label: (key: "survival.option.intensity.skirmish")),
+                    (value: 1000, label: (key: "survival.option.intensity.standard")),
+                    (value: 1500, label: (key: "survival.option.intensity.siege")),
+                    (value: 2200, label: (key: "survival.option.intensity.onslaught")),
+                    (value: 3200, label: (key: "survival.option.intensity.annihilation")),
+                ]),
+                default: 1000,
+            ),
+            (
+                key: "grace",
+                label: (key: "survival.option.grace"),
+                help: Some((key: "survival.option.grace.help")),
+                kind: Steps(min: 120, max: 480, step: 120, unit: Seconds),
+                default: 240,
+            ),
+            (
+                key: "interval",
+                label: (key: "survival.option.interval"),
+                help: Some((key: "survival.option.interval.help")),
+                kind: Choice(choices: [
+                    (value: 90, label: (key: "survival.option.interval.short")),
+                    (value: 150, label: (key: "survival.option.interval.standard")),
+                    (value: 240, label: (key: "survival.option.interval.long")),
+                ]),
+                default: 150,
+            ),
+            (
+                key: "fronts",
+                label: (key: "survival.option.fronts"),
+                help: Some((key: "survival.option.fronts.help")),
+                // Bit 0 land, bit 1 air, bit 2 naval (`layout::Domain::bit`).
+                kind: Mask(bits: [
+                    (key: "survival.domain.land"),
+                    (key: "survival.domain.air"),
+                    (key: "survival.domain.naval"),
+                ]),
+                default: 7,
+                style: Cards,
+                min_bits: 1,
+                bit_tones: [Land, Air, Navy],
+                anchor_tag: Some("survival.front"),
+                anchor_attr: Some("domain"),
+                bit_values: ["land", "air", "naval"],
+            ),
+            (
+                key: "tier_cap",
+                label: (key: "survival.option.tier_cap"),
+                help: Some((key: "survival.option.tier_cap.help")),
+                kind: Choice(choices: [
+                    (value: 1, label: (key: "survival.option.tier.1"), short: Some((key: "survival.option.tier.short.1"))),
+                    (value: 2, label: (key: "survival.option.tier.2"), short: Some((key: "survival.option.tier.short.2"))),
+                    (value: 3, label: (key: "survival.option.tier.3"), short: Some((key: "survival.option.tier.short.3"))),
+                    (value: 4, label: (key: "survival.option.tier.4"), short: Some((key: "survival.option.tier.short.4"))),
+                    (value: 5, label: (key: "survival.option.tier.5"), short: Some((key: "survival.option.tier.short.5"))),
+                ]),
+                default: 3,
+                style: Ladder,
+            ),
+            (
+                key: "shapers",
+                label: (key: "survival.option.shapers"),
+                help: Some((key: "survival.option.shapers.help")),
+                kind: Choice(choices: [
+                    (value: 0, label: (key: "survival.option.shapers.off")),
+                    (value: 1, label: (key: "survival.option.shapers.rare")),
+                    (value: 2, label: (key: "survival.option.shapers.regular")),
+                    (value: 3, label: (key: "survival.option.shapers.frequent")),
+                ]),
+                default: 2,
+            ),
+        ],
+    ),
+    presets: [
+        (
+            key: "skirmish",
+            label: (key: "survival.preset.skirmish"),
+            values: {"rounds": 10, "intensity": 600, "grace": 360, "interval": 240, "tier_cap": 2, "shapers": 1},
+        ),
+        (
+            key: "standard",
+            label: (key: "survival.preset.standard"),
+            values: {"rounds": 15, "intensity": 1000, "grace": 240, "interval": 150, "tier_cap": 3, "shapers": 2},
+        ),
+        (
+            key: "siege",
+            label: (key: "survival.preset.siege"),
+            values: {"rounds": 20, "intensity": 1500, "grace": 240, "interval": 150, "tier_cap": 4, "shapers": 2},
+        ),
+        (
+            key: "onslaught",
+            label: (key: "survival.preset.onslaught"),
+            values: {"rounds": 30, "intensity": 2200, "grace": 240, "interval": 150, "tier_cap": 5, "shapers": 3},
+        ),
+        (
+            key: "endless",
+            label: (key: "survival.preset.endless"),
+            values: {"rounds": 0, "intensity": 1000, "grace": 240, "interval": 150, "tier_cap": 5, "shapers": 2},
+        ),
+    ],
+    seats: (
+        min_players: 1,
+        max_players: 8,
+        // Every player defends on one team (team 0); the engine's seat is the
+        // other, and no player can take it.
+        teams: Coop,
+        hidden: [
+            (
+                key: "engine",
+                label: (key: "survival.seat.engine"),
+                faction: "progenitor",
+                team: 1,
+                // The Progenitor's violet.
+                color: Some((207, 162, 255)),
+            ),
+        ],
+    ),
+    // What the lobby's map chart draws of a map's anchors.
+    chart: [
+        (tag: "survival.engine", shape: Hex, tone: Accent, label: Some((key: "survival.chart.engine"))),
+        (tag: "survival.harbor", shape: Disc, tone: Navy, label: Some((key: "survival.chart.harbor"))),
+        (
+            tag: "survival.front",
+            shape: Arrow,
+            tone: Land,
+            label: Some((key: "survival.domain.land")),
+            attr: Some("domain"),
+            value: Some("land"),
+            option_key: Some("fronts"),
+            option_bit: Some(0),
+            connect_to_starts: true,
+        ),
+        (
+            tag: "survival.front",
+            shape: Arrow,
+            tone: Air,
+            label: Some((key: "survival.domain.air")),
+            attr: Some("domain"),
+            value: Some("air"),
+            option_key: Some("fronts"),
+            option_bit: Some(1),
+            connect_to_starts: true,
+        ),
+        (
+            tag: "survival.front",
+            shape: Arrow,
+            tone: Navy,
+            label: Some((key: "survival.domain.naval")),
+            attr: Some("domain"),
+            value: Some("naval"),
+            option_key: Some("fronts"),
+            option_bit: Some(2),
+            connect_to_starts: true,
+        ),
+        (tag: "survival.site", shape: Pin, tone: Accent, label: Some((key: "survival.chart.site"))),
+    ],
+    // The anchors a map carries to host the mode (`mc-map`'s `placed::survival`
+    // writes them; `modes/survival/src/layout.rs` reads them).
+    anchors: (
+        rules: [
+            // The facility's heart. Its `z` is the height of the ray's lens.
+            (tag: "survival.engine", shape: Point, min: 1, max: 1),
+            (tag: "survival.harbor", shape: Point, min: 0, max: 1),
+            // A print bay: where a formation is printed, facing the way it leaves.
+            (
+                tag: "survival.bay",
+                shape: Point,
+                min: 1,
+                max: 64,
+                attrs: [
+                    (key: "domain", kind: Word, required: true),
+                    (key: "emitter", kind: Vec3),
+                    (key: "max_radius", kind: Fx),
+                ],
+            ),
+            // A lane the rounds march, sail or fly down.
+            (
+                tag: "survival.front",
+                shape: Route,
+                min: 1,
+                max: 32,
+                attrs: [(key: "domain", kind: Word, required: true)],
+            ),
+            // Where a Shaper may rise.
+            (
+                tag: "survival.site",
+                shape: Point,
+                min: 0,
+                max: 64,
+                attrs: [
+                    (key: "domain", kind: Word, required: true),
+                    (key: "kind", kind: Word),
+                    (key: "room", kind: Fx),
+                    (key: "path", kind: Ref),
+                ],
+            ),
+            // The way a site's units take to the defenders.
+            (tag: "survival.site_path", shape: Route, min: 0, max: 64),
+        ],
+    ),
+    vfx: (
+        entries: [
+            // The Suppression Lance: white-blue.
+            (key: "lance", core: (235, 244, 255, 255), glow: (120, 170, 255, 255), intensity: 320),
+            // A warp-in: the Progenitor's pale violet.
+            (key: "warp", core: (236, 226, 255, 255), glow: (199, 168, 255, 255), intensity: 260),
+            // A warp-in a dampening field refused: it gutters out, dim.
+            (key: "warp_refused", core: (170, 160, 200, 255), glow: (96, 84, 140, 255), intensity: 110),
+            // A warhead: white heat over deep violet.
+            (key: "warhead", core: (255, 250, 240, 255), glow: (150, 96, 255, 255), intensity: 420),
+        ],
+    ),
+    // In the order the script names them (`marks::beam`): 0 the ray, 1 a print beam.
+    beams: (
+        entries: [
+            (key: "ray", core: (220, 236, 255, 255), edge: (31, 115, 255, 255), width_mm: 6000, intensity: 300),
+            (key: "print", core: (226, 240, 255, 255), edge: (60, 140, 255, 255), width_mm: 900, intensity: 180),
+        ],
+    ),
+    // A burst's radius is an Fx: metres times 65536.
+    recipes: [
+        // The Lance striking.
+        (
+            key: "lance",
+            palette: "lance",
+            bursts: [
+                (kind: Flash, count: 1, radius: (1310720) /* 20 m */, ticks: 3),
+                (kind: Sparks, count: 24, radius: (1966080) /* 30 m */, ticks: 8),
+                (kind: Glow, count: 1, radius: (2621440) /* 40 m */, ticks: 12, delay: 1),
+            ],
+        ),
+        // A squad comes out of warp.
+        (
+            key: "warp_in",
+            palette: "warp",
+            bursts: [
+                (kind: Ring, count: 1, radius: (5242880) /* 80 m */, ticks: 10),
+                (kind: Flash, count: 1, radius: (3932160) /* 60 m */, ticks: 4, delay: 2),
+                (kind: Shards, count: 18, radius: (4587520) /* 70 m */, ticks: 14, delay: 2),
+                (kind: Glow, count: 1, radius: (5242880) /* 80 m */, ticks: 20, delay: 2),
+            ],
+        ),
+        // A mark a dampening field cancelled.
+        (
+            key: "warp_cancel",
+            palette: "warp_refused",
+            bursts: [
+                (kind: Ring, count: 1, radius: (3932160) /* 60 m */, ticks: 12),
+                (kind: Smoke, count: 6, radius: (2621440) /* 40 m */, ticks: 30, delay: 2),
+            ],
+        ),
+        // A fleet arrives: the squad's effect, written large.
+        (
+            key: "fleet_arrival",
+            palette: "warp",
+            bursts: [
+                (kind: Ring, count: 2, radius: (15728640) /* 240 m */, ticks: 16),
+                (kind: Flash, count: 1, radius: (11796480) /* 180 m */, ticks: 6, delay: 3),
+                (kind: Shards, count: 40, radius: (13107200) /* 200 m */, ticks: 20, delay: 3),
+                (kind: Glow, count: 1, radius: (15728640) /* 240 m */, ticks: 40, delay: 3),
+            ],
+        ),
+        // A warhead's detonation.
+        (
+            key: "warhead",
+            palette: "warhead",
+            bursts: [
+                (kind: Flash, count: 1, radius: (27525120) /* 420 m */, ticks: 8),
+                (kind: Ring, count: 2, radius: (27525120) /* 420 m */, ticks: 24, delay: 2),
+                (kind: Glow, count: 1, radius: (19660800) /* 300 m */, ticks: 60, delay: 2),
+                (kind: Smoke, count: 16, radius: (16384000) /* 250 m */, ticks: 120, delay: 6),
+            ],
+        ),
+    ],
+    // The sounds the mode's cues play are sounds/bindings.ron, laid in beside this
+    // when the bundle is read.
+    // Shapers grow by level (`unit_set_level`) and widen their feet (`foot_set`).
+    engine: (abi: 1, features: ["growth", "dynamic_foot"]),
+    // Shipped with the game: the Arcade's Installed shelf lists its maps, and
+    // `--ui survival` / `--open survival` open its set-up.
+    cli_alias: Some("survival"),
+    lobby_placement: Inline,
+    roster_title: Some((key: "survival.roster.title")),
+    zone_label: Some((key: "survival.roster.zone")),
+    launch_label: Some((key: "survival.launch")),
+)

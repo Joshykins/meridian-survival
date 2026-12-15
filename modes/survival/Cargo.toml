@@ -1,0 +1,85 @@
+# Survival, the arcade mode: the Replication Engine and its Shapers as a mode
+# script. A workspace of its own, so the game's workspace never builds it and a
+# mode author can copy this directory as a template:
+#
+#   cargo build --manifest-path modes/survival/Cargo.toml \
+#       --target wasm32-unknown-unknown --release
+#
+# writes target/wasm32-unknown-unknown/release/survival.wasm, the bundle's Script
+# part. `cargo test --manifest-path modes/survival/Cargo.toml` builds it and runs
+# it under the game's own script host (tests/host.rs).
+[package]
+name = "survival"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[workspace]
+
+[workspace.dependencies]
+mc-core = { path = "../../.meridian/crates/mc-core" }
+mc-data = { path = "../../.meridian/crates/mc-data" }
+mc-mode = { path = "../../.meridian/crates/mc-mode" }
+mc-mode-sdk = { path = "../../.meridian/crates/mc-mode-sdk" }
+mc-script = { path = "../../.meridian/crates/mc-script" }
+mc-script-abi = { path = "../../.meridian/crates/mc-script-abi" }
+bytemuck = { version = "1", features = ["derive"] }
+ron = "0.12"
+serde = { version = "1", features = ["derive"] }
+
+[dependencies]
+mc-core = { workspace = true }
+mc-mode = { workspace = true }
+mc-mode-sdk = { workspace = true }
+mc-script-abi = { workspace = true }
+
+# The host side of tests/host.rs: the game's script host runs the built module,
+# and mc-data compiles the bundle's units over the base data.
+[dev-dependencies]
+mc-data = { workspace = true }
+mc-script = { workspace = true }
+bytemuck = { workspace = true }
+ron = { workspace = true }
+serde = { workspace = true }
+
+# The game's lints (the root Cargo.toml): a mode holds to the same rules.
+[workspace.lints.rust]
+unsafe_op_in_unsafe_fn = "deny"
+unsafe_code = "deny"
+unreachable_pub = "warn"
+
+[workspace.lints.clippy]
+allow_attributes = "warn"
+allow_attributes_without_reason = "warn"
+dbg_macro = "warn"
+todo = "warn"
+unimplemented = "warn"
+undocumented_unsafe_blocks = "warn"
+missing_safety_doc = "warn"
+too_many_arguments = "allow"
+# Off here; lib.rs switches them on for the mode but not its tests (clippy.toml).
+disallowed_types = "allow"
+disallowed_methods = "allow"
+
+[lints]
+workspace = true
+
+# The module a bundle ships: small, one codegen unit, no unwinding tables. A panic
+# aborts (a trap the host reports, after mc-mode-sdk logs its message).
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = "debuginfo"
+debug = false
+
+# The tests build optimised, as the game's `gate` profile does: 200 ticks under
+# the interpreter are slow otherwise.
+[profile.test]
+opt-level = 2
+[profile.dev.package."*"]
+opt-level = 2

@@ -1,0 +1,6 @@
+/.meridian
+target/
+/bundles/*/model_gen/Cargo.lock
+*.wasm
+*.mcbndl
+*.mcmesh

@@ -1,0 +1,27 @@
+// Which sound each of the mode's cues plays (`ModeEvent::Cue`, sent from
+// modes/survival/src/hud.rs, and the beams' hum held through `UiTree::loops`), at a
+// volume in percent. A bundle's reader lays this into the mode (`ModeDef::sounds`).
+(
+    bindings: [
+        // The rounds.
+        (event: "survival_round", sound: "survival_round", volume: 100),
+        (event: "survival_launch", sound: "survival_launch", volume: 100),
+        (event: "survival_tier", sound: "survival_tier", volume: 100),
+        (event: "survival_heavy", sound: "survival_heavy", volume: 100),
+        // The Shapers.
+        (event: "survival_node_raising", sound: "survival_node_raising", volume: 100),
+        (event: "survival_node_online", sound: "survival_node_online", volume: 100),
+        (event: "survival_node_down", sound: "survival_node_down", volume: 100),
+        (event: "survival_shaper_level", sound: "survival_shaper_level", volume: 100),
+        // The beams' hum, held while each is up (`UiTree::loops`).
+        (event: "survival_ray", sound: "replication_ray", volume: 100),
+        (event: "survival_print", sound: "replication_print", volume: 100),
+        // Seedcasters, Gatewrights and Unmakers.
+        (event: "progenitor_volley", sound: "progenitor_volley", volume: 100),
+        (event: "progenitor_warp_in", sound: "progenitor_warp_in", volume: 100),
+        (event: "progenitor_warp_cancel", sound: "progenitor_warp_cancel", volume: 100),
+        (event: "progenitor_fleet_mark", sound: "progenitor_fleet_mark", volume: 100),
+        (event: "progenitor_fleet_arrival", sound: "progenitor_fleet_arrival", volume: 100),
+        (event: "progenitor_nuke_launch", sound: "progenitor_nuke_launch", volume: 100),
+    ],
+)

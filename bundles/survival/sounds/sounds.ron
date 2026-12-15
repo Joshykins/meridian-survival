@@ -1,0 +1,363 @@
+// Survival's sounds, one recipe file as a module carries it (mc-mappack's
+// workspace: sounds/sounds.ron).
+//
+// Survival: the Replication Engine's voice. The game asks for these by name.
+// The engine is not a factory: nothing clanks. It sounds like a vast
+// projector winding up and letting go, detuned stacks and FM that open and
+// close, always moving.
+(
+    sounds: {
+        // The Suppression Lance discharging. It hits like a gun does (a snap, a body,
+        // real bass); what makes it energy is the bolt, a buzzing stack of harmonics
+        // falling fast and a little out of tune between the ears. Never a thin chirp.
+        // (Once ARC's arc projectors; ARC now fires rails and shells.)
+        "survival_lance": (
+            length: 1.8, volume: 0.7, room: 0.5,
+            layers: [
+                Burst(low: 444, high: 1667, attack: 0.0003, decay: 0.0126, gain: 1.2),
+                Burst(low: 83, high: 500, attack: 0.0008, decay: 0.072, gain: 1.8),
+                Stack(from: 344, to: 83, glide: 0.162, attack: 0.001, decay: 0.126, gain: 1.4, detune: 1.013, width: 0.2,
+                      partials: [(1, 1.0), (2, 0.55), (3, 0.4), (4, 0.22), (5, 0.15)]),
+                Tone(from: 72, to: 23, glide: 0.18, attack: 0.002, decay: 0.234, gain: 1.1),
+                Tone(from: 40, to: 18, glide: 0.288, attack: 0.003, decay: 0.36, gain: 0.4),
+                Drive(1.25),
+                Sweep(at: 0.007, from: 389, to: 100, glide: 0.72, q: 0.6, attack: 0.01, decay: 0.27, gain: 0.4),
+                Sweep(at: 0.018, from: 2889, to: 889, glide: 0.45, q: 2, attack: 0.005, decay: 0.126, gain: 0.22, pan: 0.15),
+            ],
+        ),
+        // A round begins printing: a low swell that climbs a fifth and opens,
+        // under it a slow sub drop, like a machine the size of a town waking.
+        "survival_round": (
+            length: 5.0, volume: 0.33828476, room: 0.55,
+            layers: [
+                Stack(from: 55, to: 82, glide: 1.6, attack: 0.5, decay: 1.6, gain: 0.7, detune: 1.006, width: 0.4, partials: [(1, 1), (2, 0.45), (3, 0.22), (5, 0.08)]),
+                Fm(from: 110, to: 165, glide: 1.4, ratio: 2, index: 2.2, fade: 1.2, attack: 0.35, decay: 1.4, gain: 0.35),
+                Tone(from: 70, to: 38, glide: 1.8, attack: 0.2, decay: 1.2, gain: 0.5),
+                Drive(1.25),
+                Sweep(from: 300, to: 1800, glide: 1.5, q: 3, attack: 0.6, decay: 0.8, gain: 0.8),
+            ],
+        ),
+        // The round is sent: two falling blasts, the second lower, and air
+        // rushing out after them.
+        "survival_launch": (
+            length: 3.0, volume: 0.42890275, room: 0.5,
+            layers: [
+                Fm(from: 196, to: 98, glide: 0.5, ratio: 0.5, index: 2.4, fade: 0.5, attack: 0.02, decay: 0.55, gain: 0.5),
+                Fm(at: 0.45, from: 147, to: 62, glide: 0.8, ratio: 0.5, index: 2.8, fade: 0.7, attack: 0.02, decay: 0.9, gain: 0.55),
+                Tone(at: 0.45, from: 60, to: 34, glide: 0.9, attack: 0.01, decay: 0.8, gain: 0.5),
+                Drive(1.3),
+                Sweep(at: 0.5, from: 1400, to: 220, glide: 1.2, q: 2, attack: 0.05, decay: 1.2, gain: 0.9),
+            ],
+        ),
+        // The ray lights toward a node site: a charge climbing out of the
+        // floor into a bright crack.
+        "survival_node_raising": (
+            length: 3.2, volume: 0.44694486, room: 0.45,
+            layers: [
+                Stack(from: 70, to: 420, glide: 1.4, attack: 1.0, decay: 0.5, gain: 0.5, detune: 1.012, width: 0.5, partials: [(1, 1), (1.5, 0.5), (2, 0.4), (3, 0.2)]),
+                Fm(from: 220, to: 880, glide: 1.4, ratio: 1.41, index: 1.4, fade: 1.2, attack: 1.0, decay: 0.3, gain: 0.25),
+                Burst(at: 1.4, low: 300, high: 2400, attack: 0.001, decay: 0.05, gain: 8),
+                Tone(at: 1.4, from: 180, to: 60, glide: 0.6, attack: 0.002, decay: 0.8, gain: 0.55),
+                Drive(1.2),
+                Sweep(at: 1.4, from: 3000, to: 500, glide: 0.9, q: 2.5, attack: 0.01, decay: 0.9, gain: 0.7),
+            ],
+        ),
+        // A node comes online: the ray lets go and a chord blooms upward, a
+        // little sour (a tritone in it), because this is bad news.
+        "survival_node_online": (
+            length: 3.6, volume: 0.46319735, room: 0.5,
+            layers: [
+                Stack(from: 146, to: 175, glide: 0.5, attack: 0.04, decay: 1.4, gain: 0.5, detune: 1.008, width: 0.45, partials: [(1, 1), (1.41, 0.55), (2, 0.4), (2.83, 0.18)]),
+                Fm(from: 350, to: 440, glide: 0.4, ratio: 3.5, index: 1.1, fade: 0.8, attack: 0.02, decay: 1.1, gain: 0.25),
+                Tone(from: 90, to: 58, glide: 0.8, attack: 0.01, decay: 0.9, gain: 0.35),
+                Drive(1.15),
+            ],
+        ),
+        // A node destroyed: its hum collapsing down, then a clean rising
+        // pair: good news, on the upbeat.
+        "survival_node_down": (
+            length: 3.0, volume: 0.42051443, room: 0.45,
+            layers: [
+                Stack(from: 330, to: 55, glide: 0.9, attack: 0.005, decay: 0.9, gain: 0.5, detune: 1.02, width: 0.5, partials: [(1, 1), (1.41, 0.5), (2, 0.35)]),
+                Burst(low: 120, high: 1600, attack: 0.001, decay: 0.08, gain: 7),
+                Fm(at: 0.8, from: 392, to: 523, glide: 0.25, ratio: 2, index: 0.9, fade: 0.5, attack: 0.01, decay: 0.7, gain: 0.3),
+                Fm(at: 1.05, from: 523, to: 784, glide: 0.25, ratio: 2, index: 0.8, fade: 0.5, attack: 0.01, decay: 0.9, gain: 0.3),
+                Drive(1.15),
+                Sweep(from: 1600, to: 180, glide: 0.8, q: 2, attack: 0.005, decay: 0.8, gain: 0.8),
+            ],
+        ),
+        // A new tier: the whole facility drops a gear. A sub falling away under a
+        // wide stack that climbs a fourth and holds, then a deep hit as it lands.
+        "survival_tier": (
+            length: 8.5, volume: 0.43715817, room: 0.6,
+            layers: [
+                Tone(from: 62, to: 30, glide: 1.4, attack: 0.05, decay: 1.6, gain: 0.6),
+                Stack(from: 49, to: 65, glide: 1.2, attack: 0.6, decay: 1.8, gain: 0.7, detune: 1.007, width: 0.6, partials: [(1, 1), (1.5, 0.5), (2, 0.4), (3, 0.18), (4, 0.08)]),
+                Fm(at: 0.3, from: 98, to: 131, glide: 1.0, ratio: 1.5, index: 2.0, fade: 1.6, attack: 0.5, decay: 1.8, gain: 0.3),
+                Burst(at: 1.3, low: 60, high: 700, attack: 0.002, decay: 0.25, gain: 3),
+                Tone(at: 1.3, from: 55, to: 26, glide: 1.2, attack: 0.004, decay: 1.4, gain: 0.7),
+                Drive(1.3),
+                Sweep(at: 0.2, from: 200, to: 2200, glide: 1.1, q: 2.5, attack: 0.6, decay: 1.4, gain: 0.6),
+            ],
+        ),
+        // A heavy wave starts printing: two long low swells a fifth apart, the
+        // second heavier, with a slow grinding filter over them. A warning, not a cue.
+        "survival_heavy": (
+            length: 7.0, volume: 0.45252046, room: 0.55,
+            layers: [
+                Stack(from: 41, to: 44, glide: 1.6, attack: 0.35, decay: 1.3, gain: 0.7, detune: 1.011, width: 0.5, partials: [(1, 1), (2, 0.5), (3, 0.3), (5, 0.12)]),
+                Stack(at: 1.4, from: 62, to: 58, glide: 1.8, attack: 0.3, decay: 1.4, gain: 0.8, detune: 1.013, width: 0.6, partials: [(1, 1), (2, 0.55), (3, 0.35), (4, 0.15)]),
+                Tone(at: 1.4, from: 46, to: 28, glide: 1.6, attack: 0.02, decay: 1.6, gain: 0.55),
+                Drive(1.35),
+                Sweep(from: 180, to: 900, glide: 2.8, q: 3, attack: 0.8, decay: 1.4, gain: 0.7),
+            ],
+        ),
+        // A Shaper grows: its hum steps up a tone and thickens, briefly.
+        "survival_shaper_level": (
+            length: 3.6, volume: 0.39860296, room: 0.45,
+            layers: [
+                Stack(from: 131, to: 147, glide: 0.35, attack: 0.03, decay: 1.0, gain: 0.5, detune: 1.009, width: 0.45, partials: [(1, 1), (1.5, 0.45), (2, 0.35), (3, 0.15)]),
+                Fm(from: 262, to: 294, glide: 0.35, ratio: 2.5, index: 1.0, fade: 0.7, attack: 0.02, decay: 0.8, gain: 0.22),
+                Tone(from: 74, to: 52, glide: 0.6, attack: 0.01, decay: 0.7, gain: 0.3),
+                Drive(1.15),
+            ],
+        ),
+        // The ray itself, held while a node goes up: a thick, beating hum.
+        "replication_ray": (
+            length: 2.0, volume: 0.3039237, room: 0.3, looped: true,
+            layers: [
+                Drone(freq: 55, gain: 0.07, wobble: 3, depth: 0.35),
+                Drone(freq: 82.5, gain: 0.055, wobble: 5, depth: 0.5),
+                Drone(freq: 110.6, gain: 0.045, wobble: 7.5, depth: 0.65),
+                Drone(freq: 165, gain: 0.03, wobble: 11, depth: 0.7),
+                Drive(1.35),
+                Rumble(freq: 1200, q: 2.4, gain: 2.2, wobble: 9, depth: 0.7),
+            ],
+        ),
+        // A print beam depositing a unit on a bay: the build beam's cousin,
+        // glassier, with a slow shimmer.
+        "replication_print": (
+            length: 2.0, volume: 0.24173361, room: 0.22, looped: true,
+            layers: [
+                Drone(freq: 196, gain: 0.045, wobble: 3.5, depth: 0.3),
+                Drone(freq: 277, gain: 0.04, wobble: 6, depth: 0.5),
+                Drone(freq: 392, gain: 0.03, wobble: 9, depth: 0.6),
+                Drive(1.1),
+                Rumble(freq: 1500, q: 3, gain: 1.5, wobble: 7, depth: 0.6),
+            ],
+        ),
+
+        // Survival's Progenitor in hard light (renderer/progenitor_fx): its Shapers' Lances,
+        // domes and anti-nukes, the Seedcasters' replication shells and the Unmakers' warheads.
+        // Glass and stone, not fire and metal: struck panes that stop at once, a cold resonance
+        // held and let go, air drawn in before it is pushed out. The game asks for these by name
+        // (game_survival.rs; game_nuke_sounds.rs plays `progenitor_` and the ARC name for a
+        // Progenitor missile).
+
+        // A Lance charging, held while a Shaper in earshot charges, louder and leaning a
+        // little higher the fuller it is (game_survival.rs): a deep cold hum with a slow
+        // beat in it, a sour fifth above, and a faint ionising hiss. Never a climbing whine.
+        "progenitor_lance_charge": (
+            length: 2.0, volume: 0.35597607, room: 0.4, looped: true,
+            layers: [
+                Drone(freq: 73.5, gain: 0.07, wobble: 2.5, depth: 0.3),
+                Drone(freq: 110, gain: 0.05, wobble: 3.5, depth: 0.45),
+                Drone(freq: 155.5, gain: 0.035, wobble: 4.5, depth: 0.55),
+                Drone(freq: 294, gain: 0.018, wobble: 6, depth: 0.6),
+                Drive(1.2),
+                Rumble(freq: 420, q: 1.5, gain: 1.4, wobble: 5, depth: 0.5),
+                Rumble(freq: 1400, q: 3.0, gain: 0.9, wobble: 11, depth: 0.7),
+            ],
+        ),
+        // A Lance striking, heard from its mark: a hard glassy crack and a deep blow
+        // together, a struck pane's clink that stops at once (metal, nothing left ringing),
+        // a rough drop under it, and the air rolling back in after.
+        "progenitor_lance_strike": (
+            length: 2.4, volume: 0.5251471, room: 0.55,
+            layers: [
+                Burst(low: 500, high: 2200, attack: 0.0003, decay: 0.012, gain: 1.4),
+                Burst(low: 60, high: 600, attack: 0.001, decay: 0.09, gain: 2.2),
+                Fm(from: 880, to: 840, glide: 0.2, ratio: 2.76, index: 1.6, fade: 0.08, attack: 0.001, decay: 0.12, gain: 0.3),
+                Fm(from: 196, to: 98, glide: 0.35, ratio: 0.5, index: 2.2, fade: 0.3, attack: 0.002, decay: 0.42, gain: 0.8),
+                Tone(from: 82, to: 33, glide: 0.4, attack: 0.002, decay: 0.5, gain: 1.2),
+                Drive(1.3),
+                Roll(at: 0.03, from: 900, to: 160, glide: 1.4, attack: 0.02, decay: 0.6, gain: 0.7, swell: 5, depth: 0.5),
+                Sweep(at: 0.05, from: 1600, to: 300, glide: 0.9, q: 1.2, attack: 0.01, decay: 0.35, gain: 0.35),
+            ],
+        ),
+        // A pane of a Shaper's dome struck: a short clink of glass and a soft knock under
+        // it, then the pane knitting again, a quiet band of noise drawn up. Short: a dome
+        // under fire plays dozens of these.
+        "progenitor_shield_hit": (
+            length: 1.4, volume: 0.8434585, room: 0.4,
+            layers: [
+                Burst(low: 700, high: 2000, attack: 0.0004, decay: 0.01, gain: 0.9),
+                Fm(from: 1180, to: 1150, glide: 0.1, ratio: 3.5, index: 1.0, fade: 0.05, attack: 0.001, decay: 0.07, gain: 0.22),
+                Burst(low: 90, high: 500, attack: 0.001, decay: 0.05, gain: 1.4),
+                Tone(from: 140, to: 90, glide: 0.12, attack: 0.002, decay: 0.15, gain: 0.5),
+                Sweep(at: 0.12, from: 400, to: 1300, glide: 0.7, q: 4, attack: 0.35, decay: 0.15, gain: 0.35),
+            ],
+        ),
+        // A shard of the anti-nuke lifting out of its column: a soft deep push, a glassy
+        // shimmer swelling and gone, and air drawn up after it.
+        "progenitor_interceptor_launch": (
+            length: 2.6, volume: 0.5848207, room: 0.5,
+            layers: [
+                Burst(low: 50, high: 400, attack: 0.004, decay: 0.12, gain: 2.0),
+                Fm(from: 98, to: 147, glide: 0.5, ratio: 0.5, index: 1.8, fade: 0.4, attack: 0.01, decay: 0.45, gain: 0.7),
+                Fm(at: 0.05, from: 587, to: 622, glide: 0.6, ratio: 1.41, index: 0.9, fade: 0.4, attack: 0.08, decay: 0.3, gain: 0.16),
+                Sweep(at: 0.02, from: 300, to: 1500, glide: 1.0, q: 1.5, attack: 0.15, decay: 0.5, gain: 0.6),
+                Drive(1.15),
+            ],
+        ),
+        // A warhead unmade by a shard: the cage closing over a second, air drawn in and
+        // swelling; then a white crack and a deep blow, and the lines of light flung out
+        // heard as a fizz that sinks away under a rolling tail.
+        "progenitor_warhead_intercepted": (
+            length: 4.8, volume: 0.36741015, room: 0.8,
+            layers: [
+                Sweep(from: 1400, to: 400, glide: 1.15, q: 0.8, attack: 1.1, decay: 0.05, gain: 1.0),
+                Fm(from: 110, to: 196, glide: 1.15, ratio: 1.41, index: 1.2, fade: 1.0, attack: 1.1, decay: 0.06, gain: 0.4),
+                Burst(at: 1.15, low: 400, high: 2400, attack: 0.0004, decay: 0.015, gain: 3),
+                Burst(at: 1.15, low: 40, high: 400, attack: 0.002, decay: 0.3, gain: 6),
+                Tone(at: 1.15, from: 90, to: 36, glide: 0.6, attack: 0.003, decay: 0.8, gain: 1.6),
+                Drive(1.4),
+                Foam(at: 1.16, from: 1500, to: 450, glide: 2.0, q: 1.0, attack: 0.01, decay: 0.8, gain: 0.5, swell: 30, depth: 0.8),
+                Roll(at: 1.17, from: 700, to: 120, glide: 2.8, attack: 0.03, decay: 1.0, gain: 0.8, swell: 4, depth: 0.6),
+            ],
+        ),
+        // A Seedcaster's volley marked, heard by every defender (the toast's sound): a
+        // deep hollow thoom, glass struck once, and air torn after it, climbing away.
+        "progenitor_volley": (
+            length: 3.0, volume: 0.5417404, room: 0.6,
+            layers: [
+                Burst(low: 40, high: 300, attack: 0.003, decay: 0.2, gain: 4),
+                Fm(from: 73, to: 49, glide: 0.5, ratio: 0.5, index: 2.0, fade: 0.5, attack: 0.004, decay: 0.6, gain: 1.0),
+                Fm(at: 0.02, from: 466, to: 440, glide: 0.3, ratio: 2.76, index: 0.9, fade: 0.2, attack: 0.002, decay: 0.2, gain: 0.2),
+                Sweep(at: 0.05, from: 300, to: 1100, glide: 1.6, q: 1.2, attack: 0.2, decay: 0.6, gain: 0.7),
+                Drive(1.25),
+            ],
+        ),
+        // A Seedcaster's squad warping in, heard from its mark: the air drawn in to the
+        // gate for half a second, then each tear ripping open (a dry glassy tear rather
+        // than a crack), a deep blow with the shock, and the units unfolding out of it as a
+        // cold swell that settles. No rising whine.
+        "progenitor_warp_in": (
+            length: 4.0, volume: 0.40521446, room: 0.6,
+            layers: [
+                Sweep(from: 1600, to: 500, glide: 0.45, q: 0.8, attack: 0.42, decay: 0.03, gain: 0.8),
+                Foam(at: 0.45, from: 2000, to: 700, glide: 0.35, q: 1.2, attack: 0.002, decay: 0.12, gain: 1.4, swell: 40, depth: 0.9),
+                Burst(at: 0.45, low: 35, high: 300, attack: 0.002, decay: 0.3, gain: 7),
+                Tone(at: 0.45, from: 72, to: 32, glide: 0.5, attack: 0.003, decay: 0.7, gain: 1.6),
+                Fm(at: 0.46, from: 740, to: 700, glide: 0.2, ratio: 3.5, index: 1.0, fade: 0.08, attack: 0.001, decay: 0.12, gain: 0.2),
+                Drive(1.35),
+                Roll(at: 0.47, from: 600, to: 120, glide: 1.5, attack: 0.02, decay: 0.8, gain: 0.7, swell: 3, depth: 0.5),
+                Fm(at: 0.6, from: 98, to: 110, glide: 1.2, ratio: 1.5, index: 1.2, fade: 1.0, attack: 0.4, decay: 0.6, gain: 0.45),
+            ],
+        ),
+        // A squad's gate counting down, held while one is marked in earshot, louder and
+        // leaning higher as it comes due (game_survival.rs): a cold hum with a slow beat
+        // and a grinding shimmer, the gate's blades rising.
+        "progenitor_warp_gate": (
+            length: 2.0, volume: 0.34124458, room: 0.4, looped: true,
+            layers: [
+                Drone(freq: 61.5, gain: 0.06, wobble: 1.5, depth: 0.4),
+                Drone(freq: 92, gain: 0.045, wobble: 2.5, depth: 0.5),
+                Drone(freq: 130.5, gain: 0.03, wobble: 3.5, depth: 0.6),
+                Drive(1.2),
+                Rumble(freq: 520, q: 2.0, gain: 1.2, wobble: 4, depth: 0.6),
+                Rumble(freq: 1300, q: 3.5, gain: 0.7, wobble: 9.5, depth: 0.7),
+            ],
+        ),
+        // A squad's mark lost to a dampening field (the toast's sound): its gate breaking
+        // into lines, a brittle shattering spread wide, the hum under it collapsing down
+        // and gone. Good news for the defenders, so it ends low and quiet.
+        "progenitor_warp_cancel": (
+            length: 2.6, volume: 0.6, room: 0.55,
+            layers: [
+                Foam(from: 1800, to: 600, glide: 0.8, q: 1.0, attack: 0.002, decay: 0.35, gain: 1.2, swell: 35, depth: 0.9, pan: -0.3),
+                Foam(at: 0.04, from: 1500, to: 500, glide: 0.8, q: 1.0, attack: 0.002, decay: 0.35, gain: 1.0, swell: 30, depth: 0.9, pan: 0.3),
+                Burst(low: 200, high: 1400, attack: 0.0005, decay: 0.02, gain: 2.0),
+                Fm(from: 130, to: 49, glide: 1.0, ratio: 1.41, index: 1.2, fade: 0.8, attack: 0.005, decay: 0.7, gain: 0.6),
+                Tone(from: 60, to: 30, glide: 0.8, attack: 0.004, decay: 0.6, gain: 0.8),
+                Drive(1.2),
+            ],
+        ),
+        // A Gatewright's fleet marked (the toast's sound): the sky gate opening over the
+        // defenders, a vast low swell that climbs a little and holds, two great rings of
+        // noise turning against each other, then a hollow knock as the gate locks.
+        "progenitor_fleet_mark": (
+            length: 6.0, volume: 0.455073, room: 0.8,
+            layers: [
+                Stack(from: 41, to: 46, glide: 2.0, attack: 1.2, decay: 1.6, gain: 0.7, detune: 1.009, width: 0.6, partials: [(1, 1), (1.5, 0.45), (2, 0.35), (3, 0.15)]),
+                Fm(at: 0.2, from: 82, to: 92, glide: 2.0, ratio: 1.41, index: 1.4, fade: 1.6, attack: 1.0, decay: 1.6, gain: 0.3),
+                Sweep(from: 250, to: 700, glide: 2.4, q: 3, attack: 1.4, decay: 1.4, gain: 0.6, pan: -0.4),
+                Sweep(at: 0.3, from: 700, to: 260, glide: 2.4, q: 3, attack: 1.4, decay: 1.4, gain: 0.6, pan: 0.4),
+                Burst(at: 2.4, low: 40, high: 400, attack: 0.003, decay: 0.3, gain: 5),
+                Tone(at: 2.4, from: 66, to: 33, glide: 0.8, attack: 0.004, decay: 1.0, gain: 1.0),
+                Drive(1.3),
+            ],
+        ),
+        // A Progenitor ship coming out of its warp through its ring gate, heard over the
+        // warp's own arrival: the gate snapping open (a glassy rip spread wide), lines of
+        // light hissing in behind it, a heavy blow as the hull comes through.
+        "progenitor_fleet_arrival": (
+            length: 3.5, volume: 0.4432166, room: 0.7,
+            layers: [
+                Foam(from: 2200, to: 800, glide: 0.3, q: 1.2, attack: 0.002, decay: 0.15, gain: 1.2, swell: 40, depth: 0.9, pan: -0.25),
+                Foam(at: 0.02, from: 2000, to: 700, glide: 0.3, q: 1.2, attack: 0.002, decay: 0.15, gain: 1.1, swell: 40, depth: 0.9, pan: 0.25),
+                Sweep(from: 3000, to: 900, glide: 0.6, q: 1.5, attack: 0.01, decay: 0.3, gain: 0.5),
+                Burst(at: 0.05, low: 30, high: 280, attack: 0.003, decay: 0.4, gain: 8),
+                Tone(at: 0.05, from: 64, to: 29, glide: 0.9, attack: 0.004, decay: 1.0, gain: 1.6),
+                Fm(at: 0.06, from: 123, to: 82, glide: 1.2, ratio: 0.5, index: 2.0, fade: 0.9, attack: 0.005, decay: 0.9, gain: 0.6),
+                Drive(1.4),
+                Roll(at: 0.08, from: 500, to: 110, glide: 2.0, attack: 0.03, decay: 1.0, gain: 0.8, swell: 2.5, depth: 0.6),
+            ],
+        ),
+        // An Unmaker's warhead leaving its silo: the pillar of light charging, a cold
+        // swell rising out of the ground, then a hollow slam and the air dragged up after
+        // the warhead, going away. No motor: nothing burns.
+        "progenitor_nuke_launch": (
+            length: 7.0, volume: 0.6680974, room: 0.9,
+            layers: [
+                Fm(from: 55, to: 82, glide: 1.4, ratio: 1.5, index: 1.6, fade: 1.2, attack: 1.2, decay: 0.3, gain: 0.8),
+                Sweep(from: 200, to: 900, glide: 1.4, q: 2, attack: 1.2, decay: 0.2, gain: 0.8),
+                Burst(at: 1.4, low: 30, high: 260, attack: 0.003, decay: 0.35, gain: 9),
+                Burst(at: 1.4, low: 300, high: 1800, attack: 0.0005, decay: 0.02, gain: 2),
+                Tone(at: 1.4, from: 72, to: 30, glide: 0.8, attack: 0.004, decay: 1.0, gain: 1.8),
+                Drive(1.4),
+                Roll(at: 1.45, from: 260, to: 900, glide: 3.5, attack: 0.3, decay: 1.6, gain: 1.0, swell: 6, depth: 0.5),
+                Sweep(at: 1.5, from: 400, to: 1600, glide: 3.5, q: 1.5, attack: 0.5, decay: 1.4, gain: 0.5),
+            ],
+        ),
+        // An Unmaker's warhead going off, heard over the whole map: the air pulled in for
+        // half a second, a white crack and a sub blow that takes seconds to let go, a cold
+        // roar of glass and air turning over itself (no fire, no crackle), then at 1.6 s
+        // the sphere falling in: a second, deeper suck and slam, and a long rolling tail.
+        "progenitor_nuke_detonation": (
+            length: 20.0, volume: 0.26960382, room: 1.0,
+            layers: [
+                Sweep(from: 1600, to: 300, glide: 0.45, q: 0.6, attack: 0.42, decay: 0.03, gain: 1.4, seed: 9301),
+                Tone(from: 40, to: 33, glide: 0.45, attack: 0.4, decay: 0.05, gain: 0.7),
+                Burst(at: 0.45, low: 400, high: 2600, attack: 0.0004, decay: 0.02, gain: 7),
+                Burst(at: 0.452, low: 35, high: 380, attack: 0.002, decay: 0.4, gain: 15),
+                Burst(at: 0.455, low: 28, high: 200, attack: 0.008, decay: 1.0, gain: 12),
+                Tone(at: 0.45, from: 120, to: 48, glide: 0.4, attack: 0.002, decay: 0.8, gain: 2.0),
+                Tone(at: 0.45, from: 70, to: 32, glide: 1.4, attack: 0.004, decay: 1.8, gain: 2.4),
+                Fm(at: 0.46, from: 147, to: 110, glide: 3.0, ratio: 1.41, index: 1.4, fade: 2.0, attack: 0.05, decay: 2.5, gain: 0.35),
+                Drive(1.7),
+                // The cold roar: glass and air turning over, a slow beat in it.
+                Roll(at: 0.5, from: 700, to: 200, glide: 6.0, attack: 0.3, decay: 3.5, gain: 0.9, swell: 2.5, depth: 0.6, seed: 9302),
+                Foam(at: 0.6, from: 1200, to: 400, glide: 5.0, q: 0.8, attack: 0.6, decay: 2.5, gain: 0.45, swell: 18, depth: 0.7, seed: 9303),
+                // The sphere falling in: a second suck, and a deeper slam.
+                Sweep(at: 1.6, from: 1300, to: 260, glide: 0.5, q: 0.7, attack: 0.45, decay: 0.04, gain: 1.0, seed: 9304),
+                Burst(at: 2.1, low: 26, high: 220, attack: 0.004, decay: 0.6, gain: 12),
+                Tone(at: 2.1, from: 60, to: 26, glide: 1.6, attack: 0.004, decay: 2.2, gain: 2.0),
+                // The roll going away every way, lower and further, and the ground under it.
+                Roll(at: 2.2, from: 260, to: 80, glide: 8.0, attack: 0.6, decay: 4.0, gain: 0.8, swell: 0.8, depth: 0.8, pan: -0.5),
+                Roll(at: 2.4, from: 240, to: 74, glide: 9.0, attack: 0.8, decay: 4.2, gain: 0.8, swell: 0.7, depth: 0.8, pan: 0.5),
+                Roll(at: 0.8, from: 95, to: 46, glide: 10.0, attack: 1.0, decay: 4.5, gain: 0.85, swell: 0.35, depth: 0.7),
+            ],
+        ),
+    },
+)

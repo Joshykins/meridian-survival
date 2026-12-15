@@ -1,0 +1,29 @@
+// Survival, the arcade mode dependency: the Progenitor's Replication Engine prints the
+// units of every faction and sends them at the players in rounds, while its Shapers rise
+// round the map. Pure code + UI + models + faction + sounds (no maps bundled here): any
+// map with `mode: Some("survival")` or `dependencies: [("survival", "^1.0")]` loads this
+// dependency onto its terrain.
+//
+//   mode.ron               what the lobby and the game read of the mode
+//                          (mc_mode::ModeDef)
+//   strings/en.ron         every text key the mode names, in English
+//   data/                  the Progenitor (a faction of its own) and the tags that
+//                          tell the script which base units to replicate
+//                          (data/patches/survival.ron)
+//   sounds/                the engine's and the Progenitor's sounds (sounds.ron),
+//                          and which the mode's cues play (bindings.ron)
+//
+// and, built rather than kept here (`mc-bundle-build --help` has the commands):
+//
+//   scripts/survival.wasm  modes/survival for wasm32-unknown-unknown
+//   meshes/survival.mcmesh the engine, the Shapers' stages and the base pieces,
+//                          made by code in model_gen/ (mc-survival-meshes)
+(
+    kind: Mod,
+    id: "survival",
+    name: "Survival",
+    version: "1.0.0",
+    // The base game is under every module: its units are what the engine
+    // replicates, and its Precursor props (which skirmish maps stand on their
+    // ground too) dress the facility on the maps that host it.
+)
