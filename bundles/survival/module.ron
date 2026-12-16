@@ -22,7 +22,7 @@
     kind: Mod,
     id: "survival",
     name: "Survival",
-    version: "1.0.0",
+    version: "1.0.1",
     // The base game is under every module: its units are what the engine
     // replicates, and its Precursor props (which skirmish maps stand on their
     // ground too) dress the facility on the maps that host it.

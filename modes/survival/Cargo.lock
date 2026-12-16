@@ -431,10 +431,13 @@ dependencies = [
  "bytemuck",
  "mc-core",
  "mc-data",
+ "mc-jobs",
+ "mc-map",
  "mc-mode",
  "mc-mode-sdk",
  "mc-script",
  "mc-script-abi",
+ "mc-sim",
  "ron",
  "serde",
 ]

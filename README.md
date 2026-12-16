@@ -34,7 +34,7 @@ cargo test --manifest-path modes/survival/Cargo.toml
 
 The ignored local link supplies the SDK and game data. If you already have compatible native packaging tools, set `MERIDIAN_TOOLS` to the absolute directory containing `mc-bundle-build` and `mc-mapcheck` to reuse them. The build compiles the script, generates any required meshes, packs the module and validates it against the base data. It writes the full map to `target/survival.mcbndl` and the module to `target/official/survival/bundle.mcbndl` and leaves the installed game unchanged.
 
-In a developer build, use **Test Range → Bundle → Overview** to open the [module folder](bundles/survival). On **Script**, enter the absolute path to [the crate](modes/survival) and click **Build** to test compilation. To play the checked bundle in a developer build, point the game at the output directory for one launch.
+To edit the complete game, open the checked package from `target/` in **Test Range → Bundle → Overview**. To install the local distribution with its maps, [listing](listing.ron) and media, run `./.meridian/scripts/official-bundles.sh "$PWD/target/official/survival"`. To select the output directory for one launch, use the developer override.
 
 ```sh
 MERIDIAN_OFFICIAL_BUNDLES="$PWD/target/official" ./.meridian/play.sh

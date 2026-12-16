@@ -39,6 +39,9 @@ mc-script-abi = { workspace = true }
 # The host side of tests/host.rs: the game's script host runs the built module,
 # and mc-data compiles the bundle's units over the base data.
 [dev-dependencies]
+mc-map = { path = "../../.meridian/crates/mc-map" }
+mc-jobs = { path = "../../.meridian/crates/mc-jobs" }
+mc-sim = { path = "../../.meridian/crates/mc-sim" }
 mc-data = { workspace = true }
 mc-script = { workspace = true }
 bytemuck = { workspace = true }

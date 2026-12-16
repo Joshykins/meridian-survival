@@ -31,6 +31,15 @@ env -u RUSTFLAGS -u CARGO_BUILD_TARGET -u CARGO_ENCODED_RUSTFLAGS \
     cargo rustc --lib --target wasm32-unknown-unknown --release --locked \
     --manifest-path "modes/$mode/Cargo.toml" --target-dir "$out/stable" -- -Cstrip=symbols
 cp "$out/stable/wasm32-unknown-unknown/release/$mode.wasm" "$staging/$mode/scripts/"
+if [[ -f "modes/$mode/presentation/Cargo.toml" ]]; then
+    mkdir -p "$staging/$mode/view"
+    env -u RUSTFLAGS -u CARGO_BUILD_TARGET -u CARGO_ENCODED_RUSTFLAGS \
+        RUSTC_WRAPPER="$root/guest-rustc.sh" MERIDIAN_GUEST="$mode-view" MERIDIAN_SDK_PATH="$root/.meridian" \
+        cargo build --lib --target wasm32-unknown-unknown --release --locked \
+        --manifest-path "modes/$mode/presentation/Cargo.toml" --target-dir "$out/view"
+    cp "$out/view/wasm32-unknown-unknown/release/${mode}_view.wasm" "$staging/$mode/view/view.wasm"
+fi
+if [[ -d data/music ]]; then cp -R data/music "$staging/$mode/music"; fi
 if [[ -f "$bundle/model_gen/Cargo.toml" ]]; then
     mkdir -p "$staging/$mode/meshes"
     cargo run --release --manifest-path "$bundle/model_gen/Cargo.toml" \
@@ -55,4 +64,8 @@ fi
         "$root/$bundle" "$out/$mode.mcbndl" --with "$staging" --data data --playable "$root/${maps[0]}"
     tool mc-mapcheck --data data "$out/$mode.mcbndl"
 )
+cp listing.ron "$destination/"
+cp -R "data/arcade/media/$mode/." "$destination/"
+mkdir -p "$destination/maps"
+cp maps/*.mcmap maps/*.ron "$destination/maps/"
 echo "Checked $destination/bundle.mcbndl and $out/$mode.mcbndl"

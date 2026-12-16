@@ -1,0 +1,9 @@
+(
+    order: 0,
+    name: "Survival",
+    genre: "Base defense  ·  Solo or online co-op",
+    color: 0xd3a4ff,
+    hook: "Hold Rimehold against the Replication Engine.",
+    description: "The foundry prints entire armies. Watch its bays to see what’s coming, then build a defense with your team. Reclaim the wreckage of each assault to pay for the next one. When a Shaper rises, decide who stays on the line and who goes out to destroy it.",
+    source: "https://github.com/Joshykins/meridian-survival",
+)
