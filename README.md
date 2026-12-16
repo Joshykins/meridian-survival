@@ -4,14 +4,20 @@ An official [Meridian Conflict](https://meridianconflict.com/) Arcade game. Defe
 
 ## Try a change
 
-Open **Arcade → Installed** and choose the Survival map Rimehold. Try a new wave interval or intensity in the lobby. The game supplies the terrain and map anchors. The module in this repo provides the rules, models and faction that maps can share.
+Open **Arcade → Installed** and choose the Survival map Rimehold. Try a new wave interval or intensity in the lobby. The [map](maps) includes the terrain and all placed anchors. The module in this repo provides the rules, models and faction that maps can share.
 
 * [Mode options](bundles/survival/mode.ron) define the lobby presets and required map anchors.
 * [Wave rules](modes/survival/src/rules.rs) govern timing, while [planning](modes/survival/src/plan.rs) chooses formations.
 * [Faction data](bundles/survival/data/factions/progenitor) and [model generator](bundles/survival/model_gen) define the facility and its units.
 * [Host tests](modes/survival/tests/host.rs) run the WebAssembly guest against a mock world.
 
-For a game using the fixed-step arena, see [Overdrive](https://github.com/Joshykins/meridian-overdrive).
+For a game using the canvas API, see [Overdrive](https://github.com/Joshykins/meridian-overdrive).
+
+## Play or remix
+
+Download the [complete Arcade package](playable/survival.mcbndl) for a Meridian client with Game API v1. It includes [rimehold](maps/rimehold.mcmap), the compiled game script and any generated models. The [terrain generator](maps/source) is included for reference.
+
+To remix the game, open **rimehold** in the map editor. In **Bundle → Overview**, enter the downloaded package path and choose **Open**. The editor copies its game onto the active terrain and gives it a separate ID. Choose a new folder to save your work. Use the designer to add rules or HUD elements, then playtest before publishing. These steps need no compiler.
 
 ## Build from source
 
@@ -26,7 +32,7 @@ rustup target add wasm32-unknown-unknown
 cargo test --manifest-path modes/survival/Cargo.toml
 ```
 
-The ignored local link supplies the SDK and game data. The build compiles the script, generates any required meshes, packs the module and validates it against the base data. It writes `target/official/survival/bundle.mcbndl` and leaves the installed game unchanged.
+The ignored local link supplies the SDK and game data. If you already have compatible native packaging tools, set `MERIDIAN_TOOLS` to the absolute directory containing `mc-bundle-build` and `mc-mapcheck` to reuse them. The build compiles the script, generates any required meshes, packs the module and validates it against the base data. It writes the full map to `target/survival.mcbndl` and the module to `target/official/survival/bundle.mcbndl` and leaves the installed game unchanged.
 
 In a developer build, use **Test Range → Bundle → Overview** to open the [module folder](bundles/survival). On **Script**, enter the absolute path to [the crate](modes/survival) and click **Build** to test compilation. To play the checked bundle in a developer build, point the game at the output directory for one launch.
 

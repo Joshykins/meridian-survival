@@ -3,4 +3,5 @@ target/
 /bundles/*/model_gen/Cargo.lock
 *.wasm
 *.mcbndl
+!/playable/*.mcbndl
 *.mcmesh

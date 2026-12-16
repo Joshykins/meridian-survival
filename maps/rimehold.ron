@@ -1,0 +1,32 @@
+// Rimehold: a survival map for four defenders, all of it arctic. The
+// defenders' starts stand close together on the hold, an upland of snowbound
+// tundra ringed by open water; four ways cross the water, one from each
+// side: the Causeway, a neck of land, east from the Progenitor's base, which
+// stands at grade on the mainland facing west down it; and three hard-light
+// bridges, north from the highlands, south from the fells and west from Wester
+// Isle, their decks high enough for ships to sail under (the map's decks). The
+// sea runs round the hold but for the Causeway; Shaper slips in the ocean and
+// on both lagoons either side of the Causeway, and a sea gate of the base's on
+// each lagoon. Shaper sites in every region, the auxiliary Shapers hidden behind
+// them. Nothing grows.
+// It is Survival's (`bundles/survival`): its anchors (the engine, the print
+// bays, the fronts, the Shaper sites and their paths) and the base's guns are
+// maps/rimehold.placed.ron, the same as the bundle's
+// bundles/survival/maps/rimehold/placed.ron; the seats' roles are below.
+// Positions are metres, x east, y north, from the south-west corner. They
+// match crates/mc-map/src/bake/rimehold.rs; crates/mc-map/tests/rimehold.rs
+// holds them to the baked terrain.
+(
+    climate: Polar,
+    weather: Cloudy,
+    tweaks: (rain: 0.6, wind: 16, mist: 0.35, towering: 0.3),
+    time: Morning,
+    mode: Some("survival"),
+    seat_roles: [
+        (start: 4, key: Some("survival.engine")),
+        (start: 0, key: Some("survival.spawn"), label: Some("Cairn Rise"), blurb: Some("North-west, on the open tundra: the highlands' columns over the north neck and Gull Skerry's ships up the north strait come at it first.")),
+        (start: 1, key: Some("survival.spawn"), label: Some("Lantern Bluff"), blurb: Some("North-east, nearest the base: the Causeway's columns, and the north lagoon's ships under its bluff.")),
+        (start: 2, key: Some("survival.spawn"), label: Some("Sealstone"), blurb: Some("South-west: Wester Isle's columns over the tombolo and Seal Skerry's ships up the south strait.")),
+        (start: 3, key: Some("survival.spawn"), label: Some("Kittiwake Head"), blurb: Some("South-east: the Causeway and the south neck meet over it, the south lagoon's ships behind.")),
+    ],
+)

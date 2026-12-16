@@ -15,15 +15,22 @@ if [[ ${#modules[@]} -ne 1 || ! -f ${modules[0]} ]]; then
 fi
 bundle=${modules[0]%/*}
 mode=${bundle##*/}
+maps=(maps/*.mcmap)
+if [[ ${#maps[@]} -ne 1 || ! -f ${maps[0]} ]]; then
+    echo "Expected a single maps/*.mcmap" >&2
+    exit 2
+fi
 out="$root/target"
 destination="$out/official/$mode"
 staging=$(mktemp -d "${TMPDIR:-/tmp}/meridian-example.XXXXXXXX")
 trap 'rm -rf "$staging"' EXIT
 mkdir -p "$staging/$mode/scripts"
-env -u RUSTFLAGS -u CARGO_ENCODED_RUSTFLAGS -u CARGO_BUILD_TARGET \
-    cargo build --target wasm32-unknown-unknown --release --locked \
-    --manifest-path "modes/$mode/Cargo.toml" --target-dir "$out/guest"
-cp "$out/guest/wasm32-unknown-unknown/release/$mode.wasm" "$staging/$mode/scripts/"
+# Keep local paths and compiler symbol hashes out of the multiplayer content ID.
+env -u RUSTFLAGS -u CARGO_BUILD_TARGET -u CARGO_ENCODED_RUSTFLAGS \
+    RUSTC_WRAPPER="$root/guest-rustc.sh" MERIDIAN_GUEST="$mode" MERIDIAN_SDK_PATH="$root/.meridian" \
+    cargo rustc --lib --target wasm32-unknown-unknown --release --locked \
+    --manifest-path "modes/$mode/Cargo.toml" --target-dir "$out/stable" -- -Cstrip=symbols
+cp "$out/stable/wasm32-unknown-unknown/release/$mode.wasm" "$staging/$mode/scripts/"
 if [[ -f "$bundle/model_gen/Cargo.toml" ]]; then
     mkdir -p "$staging/$mode/meshes"
     cargo run --release --manifest-path "$bundle/model_gen/Cargo.toml" \
@@ -32,8 +39,20 @@ fi
 (
     cd "$engine"
     mkdir -p "$destination"
-    cargo run --profile gate -p mc-mappack --bin mc-bundle-build -- build \
+    tool() {
+        local name=$1
+        shift
+        if [[ -n ${MERIDIAN_TOOLS:-} ]]; then
+            "$MERIDIAN_TOOLS/$name" "$@"
+        else
+            cargo run --profile gate -p mc-mappack --bin "$name" -- "$@"
+        fi
+    }
+    tool mc-bundle-build build \
         "$root/$bundle" "$destination/bundle.mcbndl" --with "$staging" --data data
-    cargo run --profile gate -p mc-mappack --bin mc-mapcheck -- --data data "$destination/bundle.mcbndl"
+    tool mc-mapcheck --data data "$destination/bundle.mcbndl"
+    tool mc-bundle-build build \
+        "$root/$bundle" "$out/$mode.mcbndl" --with "$staging" --data data --playable "$root/${maps[0]}"
+    tool mc-mapcheck --data data "$out/$mode.mcbndl"
 )
-echo "Checked $destination/bundle.mcbndl"
+echo "Checked $destination/bundle.mcbndl and $out/$mode.mcbndl"

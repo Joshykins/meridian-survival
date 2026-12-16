@@ -8,6 +8,7 @@
     blurb: Some((key: "survival.blurb")),
     // A held point under fire from three sides (the main menu draws it).
     icon: Glyph("held_point"),
+    game: Some((api: 1, host: Simulation, default_map: "rimehold")),
     runtime: Wasm(fuel_per_tick: 8000000),
     options: (
         options: [
