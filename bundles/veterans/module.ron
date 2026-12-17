@@ -1,0 +1,2 @@
+(kind: Mod, id: "veterans", name: "Veterans", version: "1.0.0",
+ dependencies: [("survival", "^1.0")])

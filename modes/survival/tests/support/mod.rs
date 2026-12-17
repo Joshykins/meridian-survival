@@ -6,7 +6,6 @@ pub(crate) mod world;
 
 use std::collections::{BTreeMap, BTreeSet};
 use std::path::PathBuf;
-use std::process::Command;
 use std::sync::OnceLock;
 
 use mc_core::Fx;
@@ -40,23 +39,23 @@ pub(crate) fn bundle_file(path: &str) -> String {
     read(path)
 }
 
-/// The module, built from this source for the script host: the same command the
-/// bundle's script is built with. Nothing built is checked in.
+/// Run the actual author project against the same host fixtures used by the
+/// historical guest. A clean source test needs only the generic script kit.
 pub(crate) fn wasm() -> &'static [u8] {
+    use mc_script::language::typed::{compile, Files, Stage};
     static WASM: OnceLock<Vec<u8>> = OnceLock::new();
     WASM.get_or_init(|| {
-        let dir = manifest_dir();
-        let cargo = std::env::var_os("CARGO").unwrap_or_else(|| "cargo".into());
-        let status = Command::new(cargo)
-            .args(["build", "--target", "wasm32-unknown-unknown", "--release"])
-            .arg("--manifest-path")
-            .arg(dir.join("Cargo.toml"))
-            .status()
-            .expect("cargo runs");
-        assert!(status.success(), "the wasm build failed");
-        let target = std::env::var_os("CARGO_TARGET_DIR").map_or(dir.join("target"), PathBuf::from);
-        let path = target.join("wasm32-unknown-unknown/release/survival.wasm");
-        std::fs::read(&path).unwrap_or_else(|e| panic!("{}: {e}", path.display()))
+        let mut files = Files::new();
+        for entry in std::fs::read_dir(bundle_dir().join("scripts")).unwrap() {
+            let path = entry.unwrap().path();
+            if path.extension().is_some_and(|e| e == "mc") {
+                files.insert(
+                    path.file_name().unwrap().to_str().unwrap().into(),
+                    std::fs::read(path).unwrap(),
+                );
+            }
+        }
+        compile(&files, Stage::Game).expect("compile Survival")
     })
 }
 

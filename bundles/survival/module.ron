@@ -13,11 +13,8 @@
 //   sounds/                the engine's and the Progenitor's sounds (sounds.ron),
 //                          and which the mode's cues play (bindings.ron)
 //
-// and, built rather than kept here (`mc-bundle-build --help` has the commands):
-//
-//   scripts/survival.wasm  modes/survival for wasm32-unknown-unknown
-//   meshes/survival.mcmesh the engine, the Shapers' stages and the base pieces,
-//                          made by code in model_gen/ (mc-survival-meshes)
+//   scripts/main.mc        game entry point with lobby, validation and inspection
+//   meshes/survival.mcmesh.zst  compressed facility and construction models
 (
     kind: Mod,
     id: "survival",

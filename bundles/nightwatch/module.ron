@@ -1,0 +1,2 @@
+(kind: Mod, id: "nightwatch", name: "Night Watch", version: "1.0.0",
+ dependencies: [("veterans", "^1.0")])
